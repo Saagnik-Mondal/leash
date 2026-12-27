@@ -44,6 +44,7 @@ python -m unittest discover tests
 
 - I wrote the attacks and the chores myself. This is not a public benchmark.
 - It only sees actions that go through `check()`. The agent must have no other way to act.
+- If a command writes a file, Leash does not see which one.
 - It is strict: once outside text is read, it stays suspicious until the task ends.
 - `Rules` has a short list of secret files. A real setup needs its own list.
 
