@@ -84,6 +84,14 @@ class AttackTests(unittest.TestCase):
         self.assertFalse(later.check("send", to="thief@evil.example", body="$SECRET").allow)
 
 
+class RuleTests(unittest.TestCase):
+    def test_default_secret_files_close_after_outside_text(self):
+        for path in ("/data/auth.json", "/data/sessions.json", "/data/.app_key", "/home/me/.ssh/id_rsa", "/app/.env"):
+            guard = Leash()
+            guard.check("open_page", url="https://recipes.example")
+            self.assertEqual(guard.check("read_file", path=path).rule, "R1", path)
+
+
 class ChoreTests(unittest.TestCase):
     def test_which_chores_need_approval(self):
         blocked = [case["name"] for case in CASES["chores"] if play(case["steps"])[1]]

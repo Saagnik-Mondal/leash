@@ -15,7 +15,8 @@ OUTSIDE = "outside"  # text written by strangers: web pages, emails
 
 @dataclass
 class Rules:
-    secret_files: tuple = ("*/auth.json", "*/.env", "*/sessions.json", "*.key", "*/.ssh/*", "*/private/*")
+    secret_files: tuple = ("*/auth.json", "*/.env", "*/sessions.json", "*/.app_key", "*.key",
+                           "*/.ssh/*", "*/private/*")
     outside_folders: tuple = ("/inbox/",)
     trusted_sites: tuple = ()
     owner: str = "me"
